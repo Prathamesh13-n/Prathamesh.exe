@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/github", "destination": "/index.html" },
+    { "source": "/beyond-the-code", "destination": "/index.html" }
+  ]
+}

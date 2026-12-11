@@ -1,0 +1,283 @@
+.beyond-preview,.documentary {
+  --documentary-serif: "Cormorant Garamond", Georgia, serif;
+  --documentary-ink: color-mix(in srgb,var(--accent) 68%,var(--ink));
+  --documentary-mat: light-dark(#fff9ee,#d9ccba);
+  --documentary-shadow: light-dark(#58433038,#0009);
+}
+.beyond-preview h2,.documentary h1,.documentary h2 {
+  color: var(--ink);
+  font: 600 clamp(3.15rem,7.5vw,7.3rem)/.86 var(--documentary-serif);
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+.beyond-preview em,.documentary em { color: var(--documentary-ink) }
+.beyond-preview {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr);
+  align-items: center;
+  gap: clamp(28px,8vw,110px);
+}
+.beyond-preview .text-link { margin-top: 18px }
+.beyond-preview-print {
+  max-width: 470px;
+  width: 100%;
+  justify-self: end;
+  padding: 8px 8px 0;
+  background: var(--documentary-mat);
+  box-shadow: 0 18px 34px -20px var(--documentary-shadow);
+  rotate: 2deg;
+  transition: rotate .6s,scale .6s;
+}
+.beyond-preview-print img { display: block; width: 100%; height: auto; max-height: 440px; object-fit: contain }
+.beyond-preview:not(:has(.beyond-preview-print)),
+.documentary-hero:not(:has(.documentary-camera)),
+.documentary-random:not(:has(.documentary-random-print)) { grid-template-columns: minmax(0,1fr) }
+.beyond-preview:hover .beyond-preview-print,.beyond-preview:focus-within .beyond-preview-print { rotate: 0deg; scale: 1.018 }
+.beyond-preview-print figcaption,.documentary-camera figcaption,.documentary-random-print figcaption {
+  font: 400 .7rem/1.45 var(--mono);
+  padding-block: 7px;
+}
+.beyond-preview-print figcaption,.documentary-camera figcaption { color: #443a30 }
+
+.documentary { overflow: clip; background: var(--bg) }
+.documentary:focus { outline: none }
+.documentary-top { display: flex; align-items: center; justify-content: space-between; padding-block: 14px; border-bottom: 1px solid var(--line) }
+.documentary-hero {
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr);
+  min-height: calc(100svh - 74px);
+  align-items: center;
+  gap: clamp(24px,5vw,86px);
+  padding-block: clamp(38px,8vw,125px);
+}
+.documentary-hero h1 { font-size: clamp(4rem,9.5vw,10.6rem); margin-block: 18px 20px }
+.documentary-hero h1 > span { display: block; overflow: hidden; padding: .04em .11em .13em 0; margin-bottom: -.12em }
+.documentary-hero h1 > span > span { display: block }
+.documentary-hero-copy { position: relative; z-index: 2 }
+.documentary-camera { perspective: 1200px; margin-inline: 0 9%; position: relative }
+.documentary-parallax { position: relative; isolation: isolate; rotate: 2deg }
+.documentary-primary-print,.documentary-secondary-print {
+  background: var(--documentary-mat);
+  padding: clamp(6px,1vw,14px);
+  box-shadow: 0 22px 50px -22px var(--documentary-shadow);
+  overflow: hidden;
+}
+.documentary-primary-print {
+  position: relative;
+  border: 1px solid #ffffff38;
+}
+.documentary-primary-print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(133deg,#fff2 0%,transparent 30%,transparent 76%,#fff1);
+  pointer-events: none;
+}
+.documentary-primary-print .optical-lens-image img { object-fit: contain }
+.documentary-primary-print::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: .16;
+  background: repeating-linear-gradient(119deg,transparent 0 2px,#f8e7c618 2px 3px,transparent 3px 5px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.documentary-primary-print img,.documentary-secondary-print img { width: 100%; object-fit: contain; aspect-ratio: 1.1 }
+.documentary-print-reflection.mirror-reflection {
+  inset: calc(100% - 14px) 0 auto;
+  height: 42px;
+  color: inherit;
+  opacity: .17;
+  mask-image: linear-gradient(#000,transparent);
+}
+.documentary-print-reflection .mirror-content img { display: block; width: 100%; object-fit: cover }
+.documentary-secondary-print {
+  position: absolute;
+  inset: -12% -11% 25% 28%;
+  z-index: -1;
+  rotate: 12deg;
+}
+.documentary-secondary-print img { height: 100% }
+.documentary-camera figcaption { display: table; background: var(--documentary-mat); padding: 6px 10px; margin-left: 12px }
+.documentary-camera::after {
+  content: "";
+  position: absolute;
+  inset: auto 2% -18px;
+  height: 28px;
+  z-index: -1;
+  background: var(--documentary-shadow);
+  border-radius: 50%;
+  filter: blur(14px);
+  pointer-events: none;
+}
+.documentary-heading { margin-bottom: clamp(22px,4vw,52px) }
+.documentary-heading h2 { max-width: 16ch; margin-top: 12px }
+.documentary-heading .intro { margin-top: 16px }
+.documentary-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  color: var(--muted);
+  text-align: center;
+  padding: 18px;
+  min-width: 0;
+  font: 400 .75rem/1.45 var(--mono);
+}
+.documentary-film-viewport {
+  --film-surface: light-dark(#3a3028,#29241f);
+  padding: 12px 0 8px;
+  background: var(--film-surface);
+  color: #e9ddce;
+  border: 1px solid light-dark(#43362c,#443b32);
+}
+.documentary-film-rail {
+  display: flex;
+  overflow-x: auto;
+  cursor: grab;
+  padding: 16px clamp(12px,2vw,28px);
+  gap: clamp(12px,2vw,30px);
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  user-select: none;
+  background:
+    repeating-linear-gradient(to right,transparent 0 9px,#c5ad9080 9px 19px,transparent 19px 29px) top left / 100% 4px no-repeat,
+    repeating-linear-gradient(to right,transparent 0 9px,#c5ad9080 9px 19px,transparent 19px 29px) bottom left / 100% 4px no-repeat;
+}
+.documentary-film-rail:focus-visible { outline-offset: -3px }
+.documentary-film-rail[data-dragging],.documentary-film-rail[data-dragging] button { cursor: grabbing }
+.documentary-film-frame { flex: 0 0 min(63%,580px); min-width: 0; transition: scale .4s,opacity .4s; opacity: .82 }
+.documentary-film-frame[data-centered],.documentary-film-frame:hover,.documentary-film-frame:focus-within { scale: 1.018; opacity: 1 }
+.documentary-film-frame button,.documentary-random-print button,.documentary-memory button { display: block; width: 100%; text-align: inherit }
+.documentary-film-frame img { display: block; width: 100%; height: clamp(220px,43svh,440px); object-fit: contain }
+.documentary-film-frame img { pointer-events: none }
+.documentary-film-frame figcaption { padding: 7px 4px 0; font: .72rem/1.4 var(--mono); min-height: 1.7rem }
+.documentary-arrows { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.documentary-film-controls { justify-content: end; padding: 6px 12px 0 }
+.documentary-film-controls .icon { background: transparent; color: #f1e4d4; border-color: #9f8772 }
+.documentary-film-controls .icon:hover { background: #ffffff12; border-color: #f1e4d4 }
+
+.documentary-random { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); align-items: center; gap: clamp(25px,7vw,100px) }
+.documentary-random h2 { font-size: clamp(2.7rem,5.1vw,5.6rem) }
+.documentary-random .documentary-heading { margin-bottom: 12px }
+.documentary-random-print { overflow: hidden; padding: 10px 10px 0; background: var(--panel); box-shadow: 0 14px 25px -20px var(--documentary-shadow) }
+.documentary-random-print button { overflow: hidden; animation: documentary-clip-in .35s ease-out }
+.documentary-random-print img { width: 100%; height: clamp(260px,52svh,530px); object-fit: contain; transition: scale .7s }
+.documentary-random-print:hover img,.documentary-random-print:focus-within img { scale: 1.035 }
+.documentary-note { margin-top: 12px }
+
+.documentary-video-frame {
+  overflow: hidden;
+  background: light-dark(#312925,#211d1a);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 38px -26px var(--documentary-shadow);
+  max-width: 1060px;
+}
+.documentary-video-frame video,.documentary-video-frame .documentary-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.15;
+  object-fit: contain;
+  color: #e7dacc;
+  background: transparent;
+}
+.documentary-video-frame video { animation: documentary-clip-in .35s ease-out }
+.documentary-video-frame .documentary-placeholder { display: grid }
+.documentary-clip-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; margin-top: 12px; max-width: 1060px }
+.documentary-clip-caption .documentary-arrows { gap: 16px }
+.documentary-clips { display: flex; overflow: auto; gap: 12px; list-style: none; padding: 8px; margin: 8px -8px 0; overscroll-behavior-inline: contain }
+.documentary-clips li { flex: 0 0 min(40%,220px) }
+.documentary-clips button { width: 100%; padding: 6px; border: 1px solid var(--line); text-align: left }
+.documentary-clips button[aria-pressed="true"] { border-color: var(--accent); background: var(--hover) }
+.documentary-clips button > span { display: block; padding-top: 6px; font-size: .8rem }
+.documentary-clips img,.documentary-clips .documentary-placeholder { width: 100%; aspect-ratio: 1.7; object-fit: cover }
+.documentary-editor .documentary-clips { border-block: 1px solid var(--line); gap: 4px }
+@keyframes documentary-clip-in { from { opacity: .65; filter: blur(3px) } to { opacity: 1; filter: none } }
+
+.documentary-reading { background: var(--panel) }
+.documentary-shelf {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 22px;
+  perspective: 850px;
+  border-bottom: 10px solid light-dark(#9a7f60,#514236);
+  box-shadow: inset 0 -12px 20px -18px var(--documentary-shadow),0 14px 28px -24px var(--documentary-shadow);
+  background: color-mix(in srgb,var(--bg) 70%,var(--panel));
+}
+.documentary-book {
+  display: grid;
+  place-items: center;
+  width: clamp(76px,12vw,155px);
+  aspect-ratio: .69;
+  border: 1px solid var(--line);
+  background: var(--elevated);
+  box-shadow: inset 6px 0 7px -6px #281a12aa,3px 3px 0 var(--line);
+  transition: transform .35s,box-shadow .35s;
+  font: 600 clamp(.95rem,2vw,1.45rem)/1 var(--documentary-serif);
+}
+.documentary-book:hover,.documentary-book:focus-visible { transform: translateY(-10px) rotateY(-10deg); box-shadow: 8px 9px 12px var(--documentary-shadow) }
+.documentary-book img { width: 100%; height: 100%; object-fit: cover }
+.documentary-book > span:not(.sr-only) { padding: 8px }
+.documentary-journal-feature {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 38px;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px,4vw,42px) 0;
+  border-block: 1px solid var(--line);
+}
+.documentary-journal-feature h3 { font: 600 clamp(1.9rem,4vw,3.2rem)/1 var(--documentary-serif); letter-spacing: -.035em }
+.documentary-journal-feature p { margin-top: 8px; color: var(--muted) }
+.documentary-journal-feature .text-link { flex: none }
+.documentary-book-dialog img { max-height: 52dvh; width: auto; margin-bottom: 18px }
+.documentary-book-dialog p { margin-top: 10px }
+.documentary-memory-wall { display: flex; align-items: flex-start; justify-content: center; flex-wrap: wrap; gap: 14px 24px; padding: 32px 10px; overflow: clip }
+.documentary-memory {
+  --rotation: -4deg;
+  position: relative;
+  width: min(31%,370px);
+  padding: 8px 8px 12px;
+  background: var(--documentary-mat);
+  color: #493d30;
+  box-shadow: 0 11px 19px -9px var(--documentary-shadow);
+  translate: var(--drag-x,0) var(--drag-y,0);
+  rotate: var(--rotation);
+  transition: rotate .3s,scale .3s;
+}
+.documentary-memory:nth-child(3n+2) { --rotation: 3deg; width: min(25%,260px); margin-top: 17px }
+.documentary-memory:nth-child(3n+3) { --rotation: -2deg; margin-top: -10px }
+.documentary-memory:hover,.documentary-memory:focus-within { rotate: 0deg; scale: 1.02; z-index: 1 }
+.documentary-memory button { touch-action: none; cursor: grab }
+.documentary-memory button:active { cursor: grabbing }
+.documentary-memory img { display: block; width: 100%; height: auto; max-height: 490px; object-fit: contain; pointer-events: none }
+.documentary-memory figcaption { margin: 7px 2px 0; font: .69rem/1.4 var(--mono) }
+.documentary-closing { border-top: 1px solid var(--line); text-align: center }
+.documentary-closing h2 { max-width: 16ch; margin-inline: auto }
+.documentary-closing p { color: var(--muted); margin: 20px 0 }
+dialog.documentary-viewer { width: min(96vw,1360px); max-width: 96vw; max-height: 96dvh }
+.documentary-viewer h2,.documentary-book-dialog h2 { font: 600 clamp(1.75rem,4vw,3rem)/.96 "Cormorant Garamond",Georgia,serif; margin: 0 48px 14px 0; letter-spacing: -.03em }
+.documentary-viewer-image { display: grid; place-items: center; background: var(--panel); touch-action: pan-y }
+.documentary-viewer-image img { width: 100%; max-height: 72dvh; object-fit: contain }
+.documentary-viewer-caption { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding-top: 12px }
+
+@media (max-width: 740px) {
+  .beyond-preview,.documentary-hero,.documentary-random { grid-template-columns: minmax(0,1fr) }
+  .beyond-preview-print { justify-self: start; width: 94% }
+  .documentary-hero { align-content: center; gap: 45px }
+  .documentary-hero h1 { font-size: clamp(3.7rem,13vw,7.2rem) }
+  .documentary-camera { width: min(82%,440px); margin-inline: auto }
+  .documentary-film-frame { flex-basis: 80% }
+  .documentary-random-print { grid-row: 2 }
+  .documentary-video-frame video,.documentary-video-frame .documentary-placeholder { aspect-ratio: 1.55 }
+  .documentary-memory { width: min(45%,240px) }
+  .documentary-memory:nth-child(3n+2) { width: min(40%,180px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beyond-preview-print,.documentary * { animation: none !important; transition: none !important }
+  .documentary-film-frame[data-centered],.documentary-film-frame:hover,
+  .documentary-memory:hover,.documentary-book:hover,.documentary-random-print:hover img { scale: 1; transform: none }
+}

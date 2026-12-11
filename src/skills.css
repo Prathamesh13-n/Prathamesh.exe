@@ -1,0 +1,126 @@
+#skills {
+  --orbit-gold:light-dark(color-mix(in srgb,var(--accent) 76%,var(--ink)),var(--editorial-gold));
+  --orbit-serif:"Cormorant Garamond",Georgia,serif;
+  background:var(--bg);
+}
+.toolkit-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:center; gap:clamp(25px,4vw,68px) }
+.toolkit-title { max-width:none; font:700 clamp(3.8rem,6.75vw,8.5rem)/.87 var(--orbit-serif); letter-spacing:-.075em; margin:clamp(15px,2.25vw,31px) 0 0 }
+.toolkit-title > span { display:block; overflow:hidden; padding:0 .06em .12em 0 }
+.toolkit-title > span + span { margin-top:-.11em }
+.toolkit-title > span > span { display:block }
+.toolkit-title em { color:var(--orbit-gold); font-weight:600 }
+.toolkit-description { max-width:44ch; margin-top:18px; color:var(--muted); font-size:clamp(.98rem,1.4vw,1.14rem) }
+.toolkit-notes { max-width:450px; margin-top:clamp(22px,4vw,49px) }
+.toolkit-notes > div { display:grid; grid-template-columns:76px 1fr; gap:14px; padding:11px 0; border-top:1px solid var(--line) }
+.toolkit-notes dt { color:var(--ink); font-weight:600 }
+.toolkit-notes dd { color:var(--muted) }
+.toolkit-closing { margin-top:20px; color:var(--orbit-gold); font:italic 600 clamp(1.65rem,3.1vw,3.35rem)/1.05 var(--orbit-serif) }
+.toolkit-visual { min-width:0; width:min(100%,760px); justify-self:center }
+.orbital-stage { position:relative; isolation:isolate; width:100%; aspect-ratio:1 }
+.orbit-layer,.orbit-core { position:absolute; inset:0; margin:auto; pointer-events:none }
+.orbit-layer { width:var(--orbit-size); height:var(--orbit-size) }
+.orbit-inner { --orbit-size:42% }
+.orbit-middle { --orbit-size:62% }
+.orbit-outer { --orbit-size:84% }
+.orbit-core { width:25%; height:25%; z-index:1 }
+.orbit-core-inner {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  border:1px solid var(--orbit-core-border);
+  background:radial-gradient(circle at 34% 22%,var(--orbit-surface-top) 0%,var(--orbit-surface-mid) 48%,var(--orbit-surface-bottom) 90%);
+  color:var(--orbit-core-ink);
+  font:600 clamp(1.45rem,3vw,3.6rem)/.82 var(--orbit-serif);
+  letter-spacing:-.045em;
+}
+.orbit-core em { color:var(--orbit-core-emphasis); margin-top:.13em }
+.orbit-path,.orbit-rotor { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.orbit-path circle { fill:none; stroke:var(--orbit-ring); stroke-width:1.25; vector-effect:non-scaling-stroke }
+.orbit-node { position:absolute; transform:translate(-50%,-50%) }
+.orbit-layer:has(.orbit-technology:is(:hover,:focus-visible)) { z-index:3 }
+.orbit-technology {
+  position:relative;
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:4px;
+  padding:4px 5px;
+  width:clamp(50px,6.6vw,93px);
+  min-height:50px;
+  color:var(--ink);
+  background:transparent;
+  pointer-events:auto;
+  transition:transform .22s;
+  -webkit-tap-highlight-color:transparent;
+}
+.orbit-technology:focus-visible { outline:none }
+.orbit-technology:focus-visible .orbit-logo { outline:2px solid var(--accent); outline-offset:3px }
+.orbit-logo { display:grid; place-items:center; width:29px; height:29px; border-radius:50%; background:#f2efe7 }
+.orbit-technology .orbit-logo { background:color-mix(in srgb,#f2efe7 30%,transparent) }
+.orbit-logo > img,.orbit-logo > svg { width:19px; height:19px; object-fit:contain }
+.orbit-dialog-logo { margin-top:15px; width:40px; height:40px }
+.orbit-dialog-logo > img,.orbit-dialog-logo > svg { width:25px; height:25px }
+.orbit-knowledge { margin-top:12px }
+.orbit-label {
+  position:absolute;
+  top:calc(50% + 17px);
+  inset-inline:0;
+  font:500 clamp(.625rem,1vw,.78rem)/1.05 var(--mono);
+  text-align:center;
+  text-wrap:balance;
+  text-shadow:0 1px 3px var(--bg),0 -1px 3px var(--bg);
+}
+.orbit-inspector { min-height:2.8em; max-width:52ch; margin:-5px auto 10px; color:var(--muted); text-align:center; font-size:.875rem; line-height:1.4 }
+.orbit-inspector strong { color:var(--orbit-gold) }
+.orbit-controller { display:grid; justify-items:center; text-align:center; gap:8px }
+.orbit-controller .eyebrow { color:var(--muted); font-size:.75rem }
+.orbit-segments { display:inline-flex; border:1px solid var(--line); max-width:100% }
+.orbit-segments button {
+  min-width:clamp(41px,5.4vw,58px);
+  min-height:44px;
+  display:inline-flex;
+  gap:6px;
+  justify-content:center;
+  align-items:center;
+  padding:4px 6px;
+  color:var(--muted);
+  font:500 .8125rem/1 var(--mono);
+  transition:background-color .2s,color .2s;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.orbit-segments button + button { border-inline-start:1px solid var(--line) }
+.orbit-segments button:hover:enabled,.orbit-segments button[aria-pressed=true] { background:color-mix(in srgb,var(--accent) 18%,var(--bg)); color:var(--orbit-gold) }
+.orbit-segments button[aria-pressed=true] { box-shadow:inset 0 -2px var(--accent) }
+.orbit-segments button:focus-visible { outline-offset:-3px }
+.orbit-segments button:disabled { cursor:default }
+.orbit-segments .orbit-playback { min-width:90px }
+.orbit-motion-status { color:var(--muted); font-size:.8125rem }
+.orbit-directory { margin:22px auto 0; max-width:510px; border-top:1px solid var(--line) }
+.orbit-directory summary { cursor:pointer; color:var(--muted); padding:9px 0; font-size:.875rem }
+.orbit-directory-row { padding-top:10px }
+.orbit-directory-row h3 { font-size:1rem; letter-spacing:0 }
+.orbit-directory-row ul { display:flex; flex-wrap:wrap; gap:0 14px }
+.orbit-directory-row button { font-size:.875rem }
+@media (max-width:899px) {
+  .toolkit-layout { grid-template-columns:minmax(0,1fr); align-items:start }
+  .toolkit-title { font-size:clamp(3.2rem,9vw,6rem) }
+  .toolkit-visual { width:min(100%,640px) }
+}
+@media (max-width:480px) {
+  .orbit-middle .orbit-rotor { display:none }
+  .orbit-inner { --orbit-size:43% }
+  .orbit-outer { --orbit-size:82% }
+  .orbit-technology { min-height:44px; width:58px; padding:3px; gap:3px }
+  .orbit-logo { width:22px; height:22px }
+  .orbit-logo > img,.orbit-logo > svg { width:16px; height:16px }
+  .orbit-label { top:calc(50% + 13px); font-size:.625rem }
+  .orbit-inspector { margin-top:0 }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .orbit-technology:hover { transform:scale(1.09) }
+}

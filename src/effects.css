@@ -1,0 +1,79 @@
+@property --theme-travel {
+  syntax:"<length>";
+  inherits:false;
+  initial-value:0px;
+}
+
+.water-media,.water-media > img,.water-canvas { width:100%; height:100% }
+.water-media { position:relative; transform:scale(1.065) }
+.water-canvas { position:absolute; inset:0; display:block; opacity:0; pointer-events:none }
+.water-canvas.is-rippling { opacity:1 }
+.mirror-reflection {
+  position:absolute;
+  inset:100% 0 auto;
+  height:100%;
+  width:100%;
+  pointer-events:none;
+  overflow:hidden;
+  user-select:none;
+  opacity:light-dark(.085,.12);
+  mask-image:linear-gradient(to bottom,#000,transparent var(--mirror-fade,24px));
+  filter:blur(.55px);
+}
+.mirror-content { width:100%; height:100%; transform:scaleY(-1) }
+.mirror-content > img { display:block; width:100%; height:100%; object-fit:contain }
+.optical-definitions { position:absolute; pointer-events:none }
+.optical-preview { position:relative }
+.optical-lens {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  mask-image:radial-gradient(ellipse 51px 43px at var(--lens-x,50%) var(--lens-y,50%),#000 8%,transparent 100%);
+  transition:opacity .25s ease;
+}
+.optical-preview.is-refracting .optical-lens { opacity:.77 }
+.optical-lens-image { width:100%; height:100%; transform:scale(1.055); transform-origin:var(--lens-x,50%) var(--lens-y,50%) }
+.optical-lens-image img { width:100%; height:100%; object-fit:contain }
+.project-image:not(.is-screenshot) .optical-lens-image img { object-fit:cover }
+
+.footer-wordmark {
+  position:relative;
+  width:max-content;
+  max-width:100%;
+  margin-block:clamp(22px,4.5vw,52px) clamp(23px,3.8vw,44px);
+  font:700 clamp(2.35rem,8.8vw,9.1rem)/.86 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:-.065em;
+  padding:0 .12em .12em .02em;
+  color:var(--ink);
+  white-space:nowrap;
+  --mirror-fade:24px;
+}
+.footer-wordmark .mirror-content { display:flex; align-items:flex-start; padding:0 .12em .12em .02em }
+.orbit-core-inner { position:relative; --mirror-fade:19px }
+.orbit-core-inner .mirror-content > div { width:100%; height:100%; border-radius:50%; background:var(--orbit-surface-top); border:1px solid var(--orbit-ring) }
+
+html.theme-revealing::view-transition-group(root) { animation:none }
+html.theme-revealing::view-transition-old(root) { z-index:0; animation:none }
+html.theme-revealing::view-transition-new(root) {
+  z-index:1;
+  animation:theme-liquid .62s cubic-bezier(.4,0,.18,1) both;
+  mask-image:radial-gradient(circle at var(--theme-x) var(--theme-y),#000 max(0px,calc(var(--theme-travel) - 24px)),transparent max(1px,var(--theme-travel)));
+}
+@keyframes theme-liquid { to { --theme-travel:var(--theme-range) } }
+.theme-wash {
+  position:fixed;
+  z-index:35;
+  inset:0;
+  pointer-events:none;
+  background:var(--ink);
+  mask-image:radial-gradient(circle at var(--theme-x) var(--theme-y),transparent max(0px,calc(var(--theme-travel) - 23px)),#000 calc(var(--theme-travel) - 8px),transparent var(--theme-travel));
+  animation:theme-wash .58s ease-out both;
+}
+@keyframes theme-wash {
+  from { --theme-travel:0px; opacity:.07 }
+  to { --theme-travel:var(--theme-range); opacity:0 }
+}
+@media (prefers-reduced-motion:reduce) {
+  .water-canvas,.optical-lens,.theme-wash { display:none }
+}

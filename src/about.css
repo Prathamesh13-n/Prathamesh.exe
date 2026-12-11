@@ -1,0 +1,87 @@
+#about {
+  --about-serif:"Cormorant Garamond",Georgia,serif;
+  --about-gold:light-dark(color-mix(in srgb,var(--accent) 78%,var(--ink)),var(--editorial-gold));
+  position:relative;
+  isolation:isolate;
+  overflow:clip;
+  padding-block:clamp(70px,8.6vw,156px) clamp(24px,3vw,46px);
+}
+.about-texture {
+  position:absolute;
+  z-index:-1;
+  inset:-34px 0;
+  background:repeating-linear-gradient(118deg,transparent 0 3px,var(--about-grain) 3px 4px,transparent 4px 7px);
+  opacity:.026;
+  pointer-events:none;
+}
+.about-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);
+  gap:clamp(26px,6vw,112px);
+  align-items:start;
+}
+#about .about-title {
+  max-width:none;
+  margin:clamp(20px,2.65vw,45px) 0 0;
+  font:700 clamp(4.7rem,10.05vw,11.5rem)/.82 var(--about-serif);
+  letter-spacing:-.078em;
+}
+.about-word { display:block; overflow:hidden; padding:.09em .09em .16em 0 }
+.about-word + .about-word { margin-top:-.17em }
+.about-word > span { display:block; transform-origin:left center; white-space:nowrap }
+.about-title em { color:var(--about-gold); font-weight:600 }
+.about-copy { padding-top:clamp(36px,7vw,125px); max-width:43rem }
+.about-copy-line { overflow:clip; padding-bottom:2px }
+.about-copy-line + .about-copy-line { margin-top:clamp(13px,1.4vw,23px) }
+.about-copy-line p { color:var(--muted); font-size:clamp(1rem,1.45vw,1.32rem); line-height:1.65 }
+.about-copy-line:first-child p { color:var(--ink) }
+.about-copy-line mark {
+  --about-highlight:1;
+  color:color-mix(in srgb,currentColor, var(--about-gold) calc(var(--about-highlight) * 100%));
+  background:none;
+  font-weight:600;
+}
+.about-facts { margin-top:clamp(24px,3.7vw,62px) }
+.about-fact {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(104px,.8fr) minmax(0,1.2fr);
+  gap:12px;
+  align-items:baseline;
+  padding:13px 0;
+}
+.about-fact::before,.about-closing::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:1px;
+  background:var(--line);
+  transform:scaleX(var(--about-rule,1));
+  transform-origin:left;
+}
+.about-fact dt { color:var(--muted); font:500 .75rem/1.45 var(--mono); text-transform:uppercase; letter-spacing:.06em }
+.about-fact dd { color:var(--ink); line-height:1.4 }
+.about-closing {
+  position:relative;
+  overflow:hidden;
+  margin-top:clamp(37px,6.5vw,108px);
+  padding-top:clamp(20px,3.5vw,52px);
+  padding-bottom:clamp(14px,2vw,30px);
+}
+.about-closing::before { background:color-mix(in srgb,var(--line) 62%,var(--accent)) }
+.about-closing p {
+  margin:0;
+  -webkit-user-select:none;
+  user-select:none;
+  color:var(--about-gold);
+  font:italic 600 clamp(2.45rem,6vw,6.5rem)/1.02 var(--about-serif);
+  letter-spacing:-.05em;
+}
+@media (max-width:849px) {
+  .about-layout { grid-template-columns:1fr; gap:clamp(22px,5vw,36px) }
+  #about .about-title { font-size:clamp(3.8rem,16vw,8rem) }
+  .about-copy { padding-top:0 }
+}
+@media (max-width:400px) {
+  .about-fact { grid-template-columns:1fr; gap:5px }
+}

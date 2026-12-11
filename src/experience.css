@@ -1,0 +1,112 @@
+#experience {
+  --experience-serif:"Cormorant Garamond",Georgia,serif;
+  --experience-active:light-dark(var(--panel),var(--elevated));
+}
+.experience-layout {
+  display:grid;
+  grid-template-columns:minmax(0,35fr) minmax(0,65fr);
+  align-items:start;
+  gap:clamp(28px,5vw,84px);
+}
+.experience-intro { container-type:inline-size }
+.experience-heading {
+  max-width:none;
+  font:700 clamp(2.15rem,12.1cqi,6.1rem)/.9 var(--experience-serif);
+  letter-spacing:-.065em;
+  margin:clamp(14px,2.4vw,29px) 0 0;
+}
+.experience-heading > span { display:block; overflow:hidden; padding-bottom:.12em }
+.experience-heading > span + span { margin-top:-.08em; color:var(--editorial-gold) }
+.experience-heading span > span { display:block }
+.experience-description { max-width:35ch; color:var(--muted); margin-top:16px }
+.experience-entries {
+  position:relative;
+  min-width:0;
+  display:grid;
+  gap:14px;
+  padding-inline-start:clamp(20px,3.4vw,56px);
+}
+.experience-entries::before {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:1px;
+  background:var(--line);
+  transform:scaleY(var(--experience-divider,1));
+  transform-origin:top;
+}
+.experience-entry {
+  --entry-pad:clamp(16px,2.3vw,34px);
+  min-width:0;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:var(--entry-pad);
+  transition:background-color .25s,border-color .25s;
+}
+.experience-entry[data-expanded=true] { background:var(--experience-active) }
+.experience-company button {
+  position:relative;
+  display:grid;
+  gap:10px;
+  width:100%;
+  min-height:44px;
+  padding-right:34px;
+  text-align:left;
+}
+.experience-company button:focus-visible { outline-offset:4px }
+.experience-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 17px; font-size:.75rem }
+.experience-meta > span:first-child { color:var(--editorial-gold) }
+.experience-company-name {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 15px;
+  font:700 clamp(2.05rem,3.85vw,4.4rem)/.96 var(--experience-serif);
+  letter-spacing:-.052em;
+  overflow-wrap:anywhere;
+}
+.experience-company-name img { width:auto; height:31px; max-width:96px; object-fit:contain }
+.experience-chevron {
+  position:absolute;
+  right:0;
+  bottom:3px;
+  color:var(--muted);
+  transition:transform .25s,color .25s;
+}
+.experience-company button:hover .experience-chevron { color:var(--ink) }
+.experience-company button[aria-expanded=true] .experience-chevron { transform:rotate(180deg) }
+.experience-role { font-weight:600; margin-top:9px }
+.experience-summary { margin-top:7px; max-width:68ch; color:var(--muted) }
+.experience-panel { overflow:hidden }
+.experience-entry[data-expanded=false] .experience-panel:not([style]) { height:0 }
+.experience-panel-content { padding-top:20px }
+.experience-panel-content h4 { border-top:1px solid var(--line); padding-top:17px; font-weight:600 }
+.experience-panel-content .details-list { margin-top:7px; color:var(--muted) }
+.experience-panel-content .tags { margin-top:14px }
+.experience-actions { margin-top:13px }
+.experience-closing {
+  display:flex;
+  align-items:center;
+  gap:clamp(12px,3vw,36px);
+  margin-top:clamp(26px,4vw,54px);
+}
+.experience-closing::before,.experience-closing::after { content:""; height:1px; background:var(--line); flex:1 }
+.experience-closing p { color:var(--editorial-gold); text-align:center; font:italic 600 clamp(1.65rem,3.3vw,3.25rem)/1.12 var(--experience-serif) }
+dialog.experience-certificate { width:100%; height:100dvh; max-height:100dvh; border:0 }
+.experience-certificate .dialog-body { min-height:100% }
+.experience-certificate h2 { max-width:25ch }
+.certificate-meta { color:var(--muted) }
+.certificate-actions { gap:8px 16px }
+.certificate-document { overflow:auto; max-height:68dvh; margin-top:16px; background:var(--panel) }
+.certificate-document img { width:100%; max-width:none; height:auto; display:block }
+.certificate-pdf { display:block; width:100%; height:68dvh; border:1px solid var(--line); margin-top:16px }
+@media (min-width:960px) and (min-height:720px) {
+  .experience-intro { position:sticky; top:112px }
+}
+@media (max-width:849px) {
+  .experience-layout { grid-template-columns:minmax(0,1fr) }
+  .experience-heading { font-size:clamp(2.15rem,12.1cqi,5.2rem) }
+  .experience-entries { padding-inline-start:0 }
+  .experience-entries::before { display:none }
+}
