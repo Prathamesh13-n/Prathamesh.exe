@@ -27,7 +27,6 @@ export const person = {
   resume: '/documents/prathamesh-nehete-resume.pdf',
 }
 export const github = 'https://github.com/' + person.githubUser
-export const description = 'Personal portfolio of Prathamesh Nehete, a Computer Science Engineering student specializing in Cloud Computing, software development and creative digital experiences.'
 export const introduction = "I'm a Computer Science Engineering student exploring software development, cloud infrastructure and creative digital experiences. I enjoy turning ideas into practical solutions while continuously learning and improving."
 
 function projectCover(id) {
@@ -77,6 +76,7 @@ export const projects = [
     challenges: 'The browser-only data layer limits collaboration across devices. Classroom deployment would need a shared API and database.',
     features: ['Student and faculty dashboards', 'Group management', 'Project submissions', 'Announcements', 'Marks and presentations'],
     repository: github + '/CBAD-project',
+    repositoryPrivate: true,
   },
   {
     id: 'bookmyseat', name: 'BookMySeat', category: 'Full Stack Development', tabCategory: 'Movie & Event Booking Platform',
@@ -129,7 +129,6 @@ export const projects = [
     repository: github + '/acip-career-intelligence-platform',
   },
 ]
-export const academics = ['Programming', 'Data Structures and Algorithms', 'Operating Systems', 'Computer Networks', 'Cloud Computing', 'Database Management Systems', 'Artificial Intelligence and Machine Learning']
 export const achievements = []
 const beyondPhotos = photoManifest.map(photo => ({ ...photo, src: import.meta.env.BASE_URL + photo.src }))
 // Videos use { title, src, poster?, captions?, description? }; books use
@@ -142,12 +141,6 @@ export const beyondTheCode = {
   memories: beyondPhotos.filter(photo => photo.category === 'travel' || photo.category === 'memories'),
   collectionUrl: import.meta.env.VITE_RANDOM_FRAMES_URL || '',
 }
-export const interests = [
-  ['Photography', 'Capturing moments, perspectives and details through a camera.'],
-  ['Programming', 'Exploring ideas, experimenting with technologies and building meaningful applications.'],
-  ['Gaming', 'Enjoying interactive experiences and exploring virtual worlds.'],
-  ['Video Editing', 'Transforming moments and ideas into visual stories.'],
-]
 export const goals = [
   'My goal is to grow into a skilled software and cloud engineer capable of building scalable, reliable and meaningful technology solutions.',
   'I am focused on strengthening my programming fundamentals, exploring cloud architecture, learning DevOps practices and gaining practical experience through real-world projects.',

@@ -1,7 +1,27 @@
 import { defineConfig, loadEnv } from 'vite'
 import tailwind from '@tailwindcss/vite'
-import { readdirSync } from 'node:fs'
+import { closeSync, openSync, readSync, readdirSync } from 'node:fs'
 import { relative, resolve, sep } from 'node:path'
+
+function webpDimensions(file) {
+  const header = Buffer.alloc(30)
+  const descriptor = openSync(file, 'r')
+  try {
+    if (readSync(descriptor, header, 0, header.length, 0) < 30 ||
+        header.toString('ascii', 0, 4) !== 'RIFF' || header.toString('ascii', 8, 12) !== 'WEBP') return
+    const kind = header.toString('ascii', 12, 16)
+    if (kind === 'VP8X') return { width: header.readUIntLE(24, 3) + 1, height: header.readUIntLE(27, 3) + 1 }
+    if (kind === 'VP8L' && header[20] === 0x2f) {
+      const bits = header.readUInt32LE(21)
+      return { width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1 }
+    }
+    if (kind === 'VP8 ' && header.readUIntLE(23, 3) === 0x2a019d) {
+      return { width: header.readUInt16LE(26) & 0x3fff, height: header.readUInt16LE(28) & 0x3fff }
+    }
+  } finally {
+    closeSync(descriptor)
+  }
+}
 
 function beyondPhotoManifest() {
   const moduleId = '\0virtual:beyond-photos'
@@ -37,7 +57,8 @@ function beyondPhotoManifest() {
           .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
           .map(({ name }) => {
             const title = name.replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]+/, '').replace(/[-_]+/g, ' ').trim()
-            return { category, src: `images/beyond/${category}/${encodeURIComponent(name)}`, title, alt: title }
+            const dimensions = /\.webp$/i.test(name) ? webpDimensions(resolve(folder, name)) : undefined
+            return { category, src: `images/beyond/${category}/${encodeURIComponent(name)}`, title, alt: title, ...dimensions }
           })
       })
       return `export default ${JSON.stringify(photos)}`

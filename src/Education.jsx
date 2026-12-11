@@ -169,7 +169,7 @@ export default function Education() {
     }
   }, [page, backwards])
 
-  return <section className="section wrap academic-journal" id="education" aria-labelledby="education-title">
+  return <section className="section wrap academic-journal" id="education" aria-labelledby="education-title" ref={section}>
     <div className="journal-heading">
       <p className="eyebrow">06 / Education</p>
       <h2 id="education-title"><span>Chapters of <em>growth</em>.</span></h2>

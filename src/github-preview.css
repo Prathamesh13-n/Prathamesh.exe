@@ -5,7 +5,8 @@
 .github-preview-network line { stroke:var(--accent); opacity:.46; stroke-width:1 }
 .github-preview-network circle { fill:var(--accent) }
 .github-preview-network text { fill:var(--muted); text-anchor:middle; font:9px var(--mono) }
-.github-preview-network g { animation:preview-node-soft 4s ease-in-out infinite alternate }
+.github-preview-network g { animation:preview-node-soft 4s ease-in-out infinite alternate; animation-play-state:paused }
+#github[data-network-visible] .github-preview-network g { animation-play-state:running }
 @keyframes preview-node-soft { from { opacity:.65 } to { opacity:1 } }
 @media(max-width:760px) {
   #github { grid-template-columns:1fr; row-gap:16px }

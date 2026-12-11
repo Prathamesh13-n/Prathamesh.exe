@@ -11,14 +11,23 @@ export default function GitHub() {
   const section = useRef(null)
   const [data,setData] = useState(cachedOverview)
   useEffect(()=>{
+    const element = section.current
     let alive = true
     const observer = new IntersectionObserver(([entry])=>{
       if (!entry.isIntersecting) return
       observer.disconnect()
       githubOverview().then(value=>{ if(alive) setData(value) }).catch(()=>{})
     },{rootMargin:'240px'})
-    observer.observe(section.current)
-    return ()=>{alive=false;observer.disconnect()}
+    const visibility = new IntersectionObserver(([entry]) => {
+      element.toggleAttribute('data-network-visible', entry.isIntersecting)
+    })
+    observer.observe(element)
+    visibility.observe(element)
+    return () => {
+      alive = false
+      observer.disconnect()
+      visibility.disconnect()
+    }
   },[])
   const repos = (data?.repos || []).slice(0,points.length)
   return <section className="section wrap github-preview" id="github" ref={section}>

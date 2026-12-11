@@ -5,6 +5,8 @@ import { beyondTheCode as media, projects } from './data'
 import { DetailDialog, Photo } from './ui'
 import { useSiteTheme } from './themeTransition'
 import { LiquidDisplacement, MirrorReflection, OpticalRefraction } from './OpticalEffects'
+import { attachSmoothScroll } from './animation'
+import './documentary.css'
 
 const randomFrames = projects.find(project => project.id === 'frames')
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -78,10 +80,9 @@ function FilmStrip({ viewport, sync, open }) {
     <div className="documentary-film-viewport" ref={viewport}>
       <div className="documentary-film-rail" ref={rail} tabIndex={0} aria-label="Photography film strip" onScroll={() => {
         const element = rail.current
-        const midpoint = element.getBoundingClientRect().left + element.clientWidth / 2
+        const midpoint = element.scrollLeft + element.clientWidth / 2
         const nearest = Array.from(element.children).reduce((best, child) => {
-          const box = child.getBoundingClientRect()
-          const distance = Math.abs(box.left + box.width / 2 - midpoint)
+          const distance = Math.abs(child.offsetLeft + child.offsetWidth / 2 - midpoint)
           return distance < best.distance ? { child, distance } : best
         }, { child: null, distance: Infinity }).child
         if (nearest !== center.current) {
@@ -308,10 +309,7 @@ export default function BeyondTheCode() {
         })
       })
       queries.add('(min-width: 900px) and (min-height: 650px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-        const lenis = new Lenis({ prevent: element => element.matches('dialog, [data-lenis-prevent]') })
-        const tick = seconds => lenis.raf(seconds * 1000)
-        lenis.on('scroll', ScrollTrigger.update)
-        gsap.ticker.add(tick)
+        const { lenis, dispose } = attachSmoothScroll(Lenis, gsap, ScrollTrigger)
         const depth = hero.querySelector('.documentary-parallax')
         const x = depth && gsap.quickTo(depth, 'x', { duration: .7, ease: 'power3.out' })
         const y = depth && gsap.quickTo(depth, 'y', { duration: .7, ease: 'power3.out' })
@@ -341,8 +339,7 @@ export default function BeyondTheCode() {
           syncFilm.current = null
           hero.removeEventListener('pointermove', follow)
           hero.removeEventListener('pointerleave', reset)
-          gsap.ticker.remove(tick)
-          lenis.destroy()
+          dispose()
         }
       })
     }).catch(() => {})

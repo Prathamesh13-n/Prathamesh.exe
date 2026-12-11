@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Camera, Cloud, GraduationCap, Layers, Ticket } from 'lucide-react'
+import { ArrowUpRight, Camera, Cloud, GraduationCap, Layers, Lock, Ticket } from 'lucide-react'
 import { projects } from './data'
 import { projectLogos } from './logos'
 import { scrollToPosition } from './animation'
@@ -42,8 +42,14 @@ function CaseStudy({ project, opener, close }) {
     </section>)}
     <ProjectStack stack={project.stack} />
     {project.screenshots?.map(image => <figure key={image.src}><Photo image={image} />{image.caption && <figcaption>{image.caption}</figcaption>}</figure>)}
-    <div className="actions"><External href={project.repository}>GitHub repository</External><External href={project.demo}>Live demo</External></div>
+    <div className="actions"><ProjectRepository project={project}>GitHub repository</ProjectRepository><External href={project.demo}>Live demo</External></div>
   </DetailDialog>
+}
+
+function ProjectRepository({ project, children }) {
+  return project.repositoryPrivate
+    ? <span className="project-private-repo"><Lock size={15} aria-hidden="true" /> Private GitHub repository</span>
+    : <External href={project.repository}>{children}</External>
 }
 
 function ProjectPanel({ project, active, onSelect, engine }) {
@@ -76,7 +82,7 @@ function ProjectPanel({ project, active, onSelect, engine }) {
       </div>}
       {project.status && <p className="project-status eyebrow" data-project-copy>{project.status}</p>}
       <div className="project-actions" data-project-copy>
-        <External href={project.repository}>GitHub</External>
+        <ProjectRepository project={project}>GitHub</ProjectRepository>
         <External href={project.demo}>Live demo</External>
         <button className="text-link" type="button" onClick={event => onSelect({ project, opener: event.currentTarget })}>Case study <ArrowUpRight size={15} aria-hidden="true" /></button>
       </div>

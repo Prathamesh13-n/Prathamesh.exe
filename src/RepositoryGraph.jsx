@@ -177,11 +177,17 @@ export default forwardRef(function RepositoryGraph({ graph, active, filter, spee
     }
     return ids
   }, [graph,centered])
-  const allowed = node => filter === 'All Nodes' || (filter === 'Technologies' && ['Technology','Dependency'].includes(node.type)) ||
-    (filter === 'Source Files' && node.type === 'File') || (filter === 'Repositories' && node.type === 'Repository') ||
-    (filter === 'Web Development' && [node.group,...(node.groups || [])].some(group=>group === 'Frontend' || group === 'Backend')) ||
-    node.group === filter || node.groups?.includes(filter)
-  const highlighted = node => node.id === hover || node.id === active || (allowed(node) && (!hover && active === 'profile' || adjacent.has(node.id)))
+  const allowedIds = useMemo(() => {
+    const allowed = node => filter === 'All Nodes' || (filter === 'Technologies' && ['Technology','Dependency'].includes(node.type)) ||
+      (filter === 'Source Files' && node.type === 'File') || (filter === 'Repositories' && node.type === 'Repository') ||
+      (filter === 'Web Development' && [node.group,...(node.groups || [])].some(group=>group === 'Frontend' || group === 'Backend')) ||
+      node.group === filter || node.groups?.includes(filter)
+    return new Set(graph.nodes.filter(allowed).map(node => node.id))
+  }, [graph, filter])
+  const highlightedNodes = useMemo(() => graph.nodes.filter(node => node.id === hover || node.id === active ||
+    (allowedIds.has(node.id) && (!hover && active === 'profile' || adjacent.has(node.id)))),
+  [graph, hover, active, allowedIds, adjacent])
+  const highlightedIds = useMemo(() => new Set(highlightedNodes.map(node => node.id)), [highlightedNodes])
   const dark = theme === 'dark'
   const hoverNode = byId.get(hover)
   const labels = useMemo(() => [...graph.nodes].sort((a,b) => {
@@ -203,7 +209,7 @@ export default forwardRef(function RepositoryGraph({ graph, active, filter, spee
     for (const node of labels) {
       const salient = node.id === hover || node.id === active
       const major = ['Profile','Repository','Project'].includes(node.type)
-      if (!salient && (!highlighted(node) || (!major && scale < 1.75))) continue
+      if (!salient && (!highlightedIds.has(node.id) || (!major && scale < 1.75))) continue
       if (!Number.isFinite(node.x) || !Number.isFinite(node.y)) continue
       const text = node.label.length > 34 ? node.label.slice(0,32) + '…' : node.label
       const width = context.measureText(text).width
@@ -217,7 +223,7 @@ export default forwardRef(function RepositoryGraph({ graph, active, filter, spee
       for (const point of options) {
         const box = { x:point.x-horizontalPadding, y:point.y-2/scale, w:width+2*horizontalPadding,h:height+4/scale }
         if (used.some(other=>intersects(box,other))) continue
-        if (graph.nodes.some(other=>other.id !== node.id && highlighted(other) && intersects(box,{
+        if (highlightedNodes.some(other=>other.id !== node.id && intersects(box,{
           x:other.x-radius(other),y:other.y-radius(other),w:2*radius(other),h:2*radius(other),
         }))) continue
         used.push(box)
@@ -282,7 +288,7 @@ export default forwardRef(function RepositoryGraph({ graph, active, filter, spee
       onNodeDrag={dragNode} onNodeDragEnd={endDrag} onRenderFramePost={renderLabels}
       linkColor={link=>{
         const [a,b] = endpoints(link)
-        const related = (a === centered || b === centered) && allowed(byId.get(a === centered ? b : a) || {})
+        const related = (a === centered || b === centered) && (filter === 'All Nodes' || allowedIds.has(a === centered ? b : a))
         const overview = !hover && active === 'profile' && filter === 'All Nodes'
         return related ? (dark ? 'rgba(220,197,164,.81)' : 'rgba(102,76,50,.77)') :
           overview ? (dark ? 'rgba(192,192,209,.42)' : 'rgba(83,75,67,.43)') :
@@ -300,7 +306,7 @@ export default forwardRef(function RepositoryGraph({ graph, active, filter, spee
         const pointed = node.id === hover
         const born = model.current?.born.get(node.id)
         const entrance = born === undefined || reduced || paused ? 1 : Math.min(1,.32 + (motionClock.current-born)*2.25)
-        context.globalAlpha = (highlighted(node) ? 1 : .32) * entrance
+        context.globalAlpha = (highlightedIds.has(node.id) ? 1 : .32) * entrance
         context.beginPath()
         context.arc(node.x,node.y,radius(node)*(pointed ? 1.18 : 1),0,Math.PI*2)
         const palette = dark ? hues : lightHues

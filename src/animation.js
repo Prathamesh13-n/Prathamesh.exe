@@ -2,6 +2,22 @@ import { useEffect } from 'react'
 
 let smoothScroll
 
+export function attachSmoothScroll(Lenis, gsap, ScrollTrigger, options = {}) {
+  const lenis = new Lenis({ ...options, prevent: element => element.matches('dialog, [data-lenis-prevent]') })
+  const frame = seconds => lenis.raf(seconds * 1000)
+  lenis.on('scroll', ScrollTrigger.update)
+  gsap.ticker.add(frame)
+  smoothScroll = lenis
+  return {
+    lenis,
+    dispose() {
+      gsap.ticker.remove(frame)
+      lenis.destroy()
+      if (smoothScroll === lenis) smoothScroll = undefined
+    },
+  }
+}
+
 export function scrollToPosition(top, { smooth = false } = {}) {
   const animate = smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches
   if (smoothScroll) smoothScroll.scrollTo(top, { immediate: !animate, duration: animate ? 1.15 : undefined })
@@ -31,11 +47,7 @@ export function useSiteAnimation() {
         })
       })
       media.add('(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-        const lenis = new Lenis({ anchors: true, prevent: node => node.matches('dialog, [data-lenis-prevent]') })
-        smoothScroll = lenis
-        const frame = time => lenis.raf(time * 1000)
-        lenis.on('scroll', ScrollTrigger.update)
-        gsap.ticker.add(frame)
+        const { dispose } = attachSmoothScroll(Lenis, gsap, ScrollTrigger, { anchors: true })
         const hero = document.querySelector('.hero')
         const heroImage = hero.querySelector('.water-media')
         const scroll = { trigger: hero, start: 'top top', end: 'bottom top', scrub: .55 }
@@ -72,9 +84,7 @@ export function useSiteAnimation() {
           hero.removeEventListener('pointermove', moveImage)
           hero.removeEventListener('pointerleave', resetImage)
           buttonCleanups.forEach(dispose => dispose())
-          smoothScroll = undefined
-          gsap.ticker.remove(frame)
-          lenis.destroy()
+          dispose()
         }
       })
       clean = () => media.revert()

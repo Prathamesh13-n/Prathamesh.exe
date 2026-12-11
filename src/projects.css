@@ -147,6 +147,7 @@
 .project-status { margin-top:14px; font-size:.75rem }
 .project-actions { display:flex; flex-wrap:wrap; gap:0 15px; margin-top:11px }
 .project-actions .text-link { font-size:.875rem; min-height:44px }
+.project-private-repo { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--muted); font-size:.875rem }
 .project-media { align-self:center; transform-origin:50% 55% }
 .project-preview { min-width:0 }
 .project-frame { position:relative; --mirror-fade:23px }
