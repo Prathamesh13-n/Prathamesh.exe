@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowUp, ArrowUpRight, Copy } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Copy, X } from 'lucide-react'
 import { github, person } from './data'
 import { External } from './ui'
 import { LiquidDisplacement, OpticalRefraction } from './OpticalEffects'
@@ -93,7 +93,7 @@ function DigitalLetter({ open, onOpen, onClose }) {
 
   useEffect(() => {
     if (!ready || !open) return
-    const field = panel.current.querySelector('input, a, button')
+    const field = panel.current.querySelector('input[name="name"]') || panel.current.querySelector('button')
     field?.focus({ preventScroll: true })
     if (field && field.getBoundingClientRect().bottom > innerHeight - 24) {
       scrollToPosition(scrollY + panel.current.getBoundingClientRect().top - 90, { smooth: true })
@@ -113,6 +113,7 @@ function DigitalLetter({ open, onOpen, onClose }) {
       const surface = find('.letter-float')
       const flap = find('.letter-flap')
       const fold = find('.letter-fold')
+        const stage = find('.letter-stage')
       media = gsap.matchMedia(element)
       media.add('(prefers-reduced-motion: no-preference)', () => {
         const touch = matchMedia('(pointer: coarse)').matches
@@ -126,10 +127,12 @@ function DigitalLetter({ open, onOpen, onClose }) {
         })
           .to(envelope, { rotationX: 0, rotationY: 0, rotationZ: 0, x: 0, y: 0, scale: 1, duration: .32 }, 0)
           .to(find('.letter-seal'), { y: 18, rotation: -11, opacity: 0, duration: .25 }, .22)
-          .to(flap, { rotationX: touch ? 151 : 172, duration: .5, ease: 'power2.inOut' }, .39)
+          .to(flap, { transformPerspective: 900, rotationX: touch ? 151 : 172, duration: .5, ease: 'power2.inOut' }, .39)
           .set(flap, { zIndex: 1 }, .66)
           .to(find('.letter-insert'), { yPercent: -61, duration: .55, ease: 'power2.inOut' }, .77)
-          .to(fold, { '--letter-rows': '1fr', opacity: 1, duration: .46, ease: 'power2.inOut' }, 1.05)
+          .to(stage, { '--envelope-rows': '0fr', opacity: 0, duration: .44, ease: 'power2.inOut' }, 1.08)
+          .fromTo(fold, { y: 24 }, { y: 0, duration: .5, ease: 'power2.inOut', immediateRender: false }, 1.08)
+          .to(fold, { '--letter-rows': '1fr', opacity: 1, duration: .5, ease: 'power2.inOut' }, 1.08)
         timeline.current = pull
         element.setAttribute('data-animated', '')
         if (intent.current) pull.progress(1)
@@ -196,6 +199,8 @@ function DigitalLetter({ open, onOpen, onClose }) {
       onClose()
     }
   }}>
+    <div className="letter-stage">
+    <div className="letter-stage-content">
     <div className="letter-entry">
       <p className="letter-note">A conversation starts here.</p>
       <button className="letter-trigger" type="button" aria-label="Open the letter" aria-expanded={open} aria-controls="finale-form"
@@ -210,16 +215,20 @@ function DigitalLetter({ open, onOpen, onClose }) {
           </span>
         </span>
       </button>
-      <p className="letter-instruction">Click to open the letter.</p>
+      <p className="letter-instruction" aria-hidden={open}>Click to open the letter.</p>
+    </div>
+    </div>
     </div>
     <div id="finale-form" className="letter-fold" data-ready={showForm || undefined} inert={!showForm} aria-hidden={!showForm} ref={panel}>
       <div className="letter-fold-content">
         <div className="letter-form-sheet">
+          <button type="button" className="icon letter-close" aria-label="Close letter" onClick={onClose}>
+            <X size={19} aria-hidden="true" />
+          </button>
           <h3>Dear Prathamesh,</h3>
           <p>Let's start a conversation.</p>
           <ContactForm />
           {!person.contactEndpoint && !person.email && <p>Send your letter on <a className="text-link" href={person.linkedin}>LinkedIn</a>.</p>}
-          <button type="button" className="text-link letter-close" onClick={onClose}>Close letter</button>
         </div>
       </div>
     </div>

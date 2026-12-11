@@ -10,7 +10,8 @@ export function Achievements() {
 }
 export function Interests() {
   const location = useLocation()
-  const photo = beyondTheCode.photography[0] || beyondTheCode.memories[0]
+  const photo = beyondTheCode.photography.find(image => image.src.endsWith('/gaming/minecraft-java-edition.webp'))
+    || beyondTheCode.photography[0] || beyondTheCode.memories[0]
   return <section className="section wrap beyond-preview" id="interests" aria-labelledby="beyond-preview-title">
     <div data-reveal>
       <p className="eyebrow">Beyond the Code</p>

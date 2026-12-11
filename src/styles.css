@@ -234,10 +234,17 @@ figcaption { color:var(--muted); margin-top:8px }
   width: min(100%,650px);
   justify-self: center;
   min-width: 0;
+  display: grid;
+  align-items: start;
 }
+.letter-stage,.letter-fold { grid-area: 1 / 1; min-width: 0 }
+.letter-stage { --envelope-rows: 1fr; display: grid; grid-template-rows: var(--envelope-rows) }
+.letter-stage-content { min-height: 0 }
+.digital-letter[data-open] .letter-stage { pointer-events: none }
 .letter-entry { position: relative; text-align: center; padding: 28px 0 18px }
 .letter-note { font: italic 600 clamp(1.4rem,3vw,2.1rem)/1 var(--finale-serif); color: var(--editorial-gold); margin-bottom: clamp(24px,5vw,70px) }
 .letter-instruction { margin-top: 24px; font: .72rem/1.35 var(--mono); color: var(--muted) }
+.letter-instruction[aria-hidden="true"] { visibility: hidden }
 .letter-trigger {
   position: relative;
   display: block;
@@ -274,7 +281,7 @@ figcaption { color:var(--muted); margin-top:8px }
   position: absolute;
   inset: 0;
 }
-.letter-envelope { transform: rotateX(9deg) rotateY(3deg) rotateZ(-5deg); transform-style: preserve-3d }
+.letter-envelope { transform: rotateX(9deg) rotateY(3deg) rotateZ(-5deg) }
 .letter-back,.letter-pocket,.letter-flap > span,.letter-form-sheet,.letter-insert {
   background-color: var(--letter-paper);
   background-image: repeating-linear-gradient(113deg,#6b4a2a08 0 1px,transparent 1px 4px);
@@ -300,8 +307,15 @@ figcaption { color:var(--muted); margin-top:8px }
   z-index: 3;
   border-radius: 3px;
   clip-path: polygon(0 0,50% 47%,100% 0,100% 100%,0 100%);
-  background-image: radial-gradient(ellipse at var(--letter-light,50%) 14%,#fff8e995,transparent 70%),linear-gradient(152deg,transparent 49.5%,#bca17d8c 50%,transparent 50.6%),linear-gradient(208deg,transparent 49.5%,#bca17d8c 50%,transparent 50.6%),repeating-linear-gradient(113deg,#6b4a2a08 0 1px,transparent 1px 4px);
+  background-image: radial-gradient(ellipse at var(--letter-light,50%) 14%,#fff8e995,transparent 70%),repeating-linear-gradient(113deg,#6b4a2a08 0 1px,transparent 1px 4px);
   box-shadow: inset 0 -2px 5px #8e6a4747;
+}
+.letter-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 39% 0 0;
+  clip-path: polygon(0 100%,46% 7%,50% 0,54% 7%,100% 100%);
+  background: linear-gradient(#c1a17d69,transparent 12%),linear-gradient(light-dark(#ead7b9,#e5d0ad),var(--letter-paper));
 }
 .letter-flap { z-index: 4; height: 64%; transform-origin: center top; transform-style: preserve-3d }
 .letter-flap > span { clip-path: polygon(0 0,100% 0,52% 95%,50% 97%,48% 95%); backface-visibility: hidden }
@@ -325,8 +339,9 @@ figcaption { color:var(--muted); margin-top:8px }
   text-shadow: 0 1px #512d20;
   font: 700 clamp(1rem,2vw,1.55rem)/1 var(--finale-serif);
 }
-.letter-fold { --letter-rows: 0fr; display: grid; grid-template-rows: var(--letter-rows); opacity: 0 }
+.letter-fold { --letter-rows: 0fr; display: grid; grid-template-rows: var(--letter-rows); opacity: 0; z-index: 1 }
 .digital-letter:not([data-animated]) .letter-fold[data-ready] { --letter-rows: 1fr; opacity: 1 }
+.digital-letter:not([data-animated])[data-open] .letter-stage { --envelope-rows: 0fr; opacity: 0 }
 .digital-letter:not([data-animated])[data-open] .letter-flap { transform: rotateX(165deg); z-index: 1 }
 .digital-letter:not([data-animated])[data-open] .letter-seal { opacity: 0 }
 .digital-letter:not([data-animated])[data-open] .letter-insert { transform: translateY(-32%) }
@@ -342,7 +357,7 @@ figcaption { color:var(--muted); margin-top:8px }
   box-shadow: 0 7px 18px -9px var(--letter-shadow);
   border: 1px solid #ad92737a;
 }
-.letter-form-sheet h3 { font: italic 600 clamp(1.9rem,4vw,3.1rem)/1 var(--finale-serif) }
+.letter-form-sheet h3 { padding-inline-end: 46px; font: italic 600 clamp(1.9rem,4vw,3.1rem)/1 var(--finale-serif) }
 .letter-form-sheet > p { margin: 5px 0 16px }
 .letter-form-sheet .contact-form :is(input,textarea) {
   color: inherit;
@@ -357,7 +372,15 @@ figcaption { color:var(--muted); margin-top:8px }
 .letter-form-sheet .button { background: #4b372a; color: #fcf1df; border-color: #4b372a }
 .letter-form-sheet .button:hover { background: #664832; color: #fcf1df }
 .letter-form-sheet .text-link { text-decoration-color: #765336 }
-.letter-close { margin-top: 10px }
+.letter-form-sheet .letter-close {
+  position: absolute;
+  inset: clamp(9px,2vw,21px) clamp(9px,2vw,21px) auto auto;
+  color: var(--letter-ink);
+  background: transparent;
+  border-color: var(--letter-rule);
+}
+.letter-form-sheet .letter-close:hover { background: #fff6e4; border-color: #765336 }
+.letter-form-sheet .letter-close:focus-visible { outline-color: #765336 }
 .finale .contact-form { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
 .finale-form-wide { grid-column: 1 / -1 }
 .finale .contact-form label { font-size: .88rem }
