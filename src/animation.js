@@ -36,7 +36,12 @@ export function useSiteAnimation() {
         const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } })
         entrance.from('.nav-shell', { y: -7, opacity: 0, duration: .5, clearProps: 'transform,opacity' }, 0)
         const art = document.querySelector('.hero-art')
-        if (art) entrance.from(art, { opacity: 0, clipPath: 'inset(2% 0 7% 12%)', duration: .9, clearProps: 'opacity,clipPath' }, .08)
+        const portrait = art?.querySelector('.hero-portrait-frame')
+        if (portrait) {
+          entrance.from(art.querySelector('.hero-portrait-panel'), { clipPath: 'inset(100% 0 0 0)', duration: .7, clearProps: 'clipPath' }, .08)
+            .from(art.querySelector('.hero-portrait-outline'), { opacity: 0, rotation: -8, duration: .65, clearProps: 'opacity,transform' }, .19)
+            .from(portrait, { yPercent: 7, clipPath: 'inset(100% 0 0 0)', duration: .9, clearProps: 'clipPath' }, .27)
+        } else if (art) entrance.from(art, { opacity: 0, clipPath: 'inset(2% 0 7% 12%)', duration: .9, clearProps: 'opacity,clipPath' }, .08)
         entrance.from('.hero-intro', { y: 6, opacity: 0, duration: .44, clearProps: 'transform,opacity' }, .15)
         entrance.from('.hero-line > span', { yPercent: 115, duration: .72, stagger: .12, clearProps: 'transform' }, .25)
         entrance.from('.hero-copy > *:not(.actions), .hero-copy .actions > *', { y: 14, opacity: 0, duration: .5, stagger: .068, clearProps: 'transform,opacity' }, .55)
@@ -52,16 +57,47 @@ export function useSiteAnimation() {
         const heroImage = hero.querySelector('.water-media')
         const scroll = { trigger: hero, start: 'top top', end: 'bottom top', scrub: .55 }
         if (heroImage) gsap.to(heroImage, { scale: 1.025, yPercent: 1, ease: 'none', scrollTrigger: scroll })
+        const scene = hero.querySelector('.hero-portrait-scene')
+        const panel = scene?.querySelector('.hero-portrait-panel')
+        const outline = scene?.querySelector('.hero-portrait-outline')
+        const frame = scene?.querySelector('.hero-portrait-frame')
+        let observer
+        if (scene) {
+          gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: scroll })
+            .to(scene, { scale: .94, y: 18 }, 0)
+            .to(panel, { yPercent: 4 }, 0)
+            .to(outline, { yPercent: 7 }, 0)
+          const float = gsap.to(frame, { yPercent: -1.1, duration: 3.6, repeat: -1, yoyo: true, ease: 'sine.inOut', paused: true })
+          observer = new IntersectionObserver(([entry]) => float.paused(!entry.isIntersecting))
+          observer.observe(scene)
+        }
         gsap.to(hero.querySelector('h1'), { y: -12, ease: 'none', scrollTrigger: scroll })
         const depth = hero.querySelector('.hero-image-depth')
         const shiftX = depth && gsap.quickTo(depth, 'x', { duration: .58, ease: 'power3.out' })
         const shiftY = depth && gsap.quickTo(depth, 'y', { duration: .58, ease: 'power3.out' })
+        const layers = scene ? [[panel, 9], [outline, -13], [frame, 21]].map(([element, distance]) => ({
+          distance,
+          x: gsap.quickTo(element, 'x', { duration: .65, ease: 'power3.out' }),
+          y: gsap.quickTo(element, 'y', { duration: .65, ease: 'power3.out' }),
+          tilt: gsap.quickTo(element, 'rotationY', { duration: .65, ease: 'power3.out' }),
+        })) : []
         function moveImage(event) {
+          if (event.pointerType !== 'mouse') return
           const box = hero.getBoundingClientRect()
-          shiftX?.((event.clientX / box.width - .5) * 14)
-          shiftY?.(((event.clientY - box.top) / box.height - .5) * 10)
+          const x = (event.clientX - box.left) / box.width - .5
+          const y = (event.clientY - box.top) / box.height - .5
+          shiftX?.(x * 14)
+          shiftY?.(y * 10)
+          layers.forEach(layer => { layer.x(x * layer.distance); layer.y(y * layer.distance); layer.tilt(x * layer.distance * .36) })
+          panel?.style.setProperty('--portrait-light-x', `${50 + x * 64}%`)
+          panel?.style.setProperty('--portrait-light-y', `${20 + y * 32}%`)
         }
-        function resetImage() { shiftX?.(0); shiftY?.(0) }
+        function resetImage() {
+          shiftX?.(0); shiftY?.(0)
+          layers.forEach(layer => { layer.x(0); layer.y(0); layer.tilt(0) })
+          panel?.style.removeProperty('--portrait-light-x')
+          panel?.style.removeProperty('--portrait-light-y')
+        }
         hero.addEventListener('pointermove', moveImage)
         hero.addEventListener('pointerleave', resetImage)
         const buttonCleanups = Array.from(hero.querySelectorAll('.actions .button'), button => {
@@ -83,6 +119,9 @@ export function useSiteAnimation() {
         return () => {
           hero.removeEventListener('pointermove', moveImage)
           hero.removeEventListener('pointerleave', resetImage)
+          observer?.disconnect()
+          panel?.style.removeProperty('--portrait-light-x')
+          panel?.style.removeProperty('--portrait-light-y')
           buttonCleanups.forEach(dispose => dispose())
           dispose()
         }

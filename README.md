@@ -54,7 +54,7 @@ Set `person.githubUser` in `src/data.js`. The homepage previews public repositor
 
 ## Contact
 
-Copy `.env.example` to `.env.local` and set `VITE_CONTACT_EMAIL` for a direct email link. To enable the form, set `VITE_CONTACT_ENDPOINT` to an active email service endpoint, such as a Formspree form URL. The form sends `name`, `email`, `subject`, `message` and an empty honeypot field named `website` as JSON. Configure server-side validation and spam filtering at the provider. The endpoint should accept requests from the deployed origin and return a success status only after accepting the message. All `VITE_` values are public.
+Copy `.env.example` to `.env.local` and set `VITE_CONTACT_EMAIL` for a direct email link. To enable the form, set `VITE_CONTACT_ENDPOINT` to an active email service endpoint, such as a Formspree form URL. The form sends `name`, `email`, `subject`, `message` and an empty honeypot field named `_gotcha` as JSON. Configure server-side validation and spam filtering at the provider. The endpoint should accept requests from the deployed origin and return a success status only after accepting the message. All `VITE_` values are public.
 
 ## Deploy to Vercel
 

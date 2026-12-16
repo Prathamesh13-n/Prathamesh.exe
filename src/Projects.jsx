@@ -42,14 +42,14 @@ function CaseStudy({ project, opener, close }) {
     </section>)}
     <ProjectStack stack={project.stack} />
     {project.screenshots?.map(image => <figure key={image.src}><Photo image={image} />{image.caption && <figcaption>{image.caption}</figcaption>}</figure>)}
-    <div className="actions"><ProjectRepository project={project}>GitHub repository</ProjectRepository><External href={project.demo}>Live demo</External></div>
+    <div className="actions"><External href={project.demo}>Live Demo</External><ProjectRepository project={project} /></div>
   </DetailDialog>
 }
 
-function ProjectRepository({ project, children }) {
+function ProjectRepository({ project }) {
   return project.repositoryPrivate
     ? <span className="project-private-repo"><Lock size={15} aria-hidden="true" /> Private GitHub repository</span>
-    : <External href={project.repository}>{children}</External>
+    : <External href={project.repository}>View Code</External>
 }
 
 function ProjectPanel({ project, active, onSelect, engine }) {
@@ -72,19 +72,22 @@ function ProjectPanel({ project, active, onSelect, engine }) {
   return <article id={panelId(project)} role="tabpanel" aria-labelledby={tabId(project)} tabIndex={active ? 0 : -1}
     data-project-panel className={'project-panel' + (active ? ' is-active' : '')} inert={!active || undefined} aria-hidden={!active || undefined}>
     <div className="project-info">
-      <p className="eyebrow project-category" data-project-copy>{project.category}</p>
+      <div className="project-meta" data-project-copy>
+        <p className="eyebrow project-category">{project.category}</p>
+        {project.status && <p className="eyebrow project-status">{project.status}</p>}
+      </div>
       <h3 className="project-title"><span data-project-title>{project.name}</span></h3>
       <p className="project-description" data-project-copy>{project.description}</p>
-      <ProjectStack stack={project.stack} />
+      {project.outcome && <p className="project-outcome" data-project-copy>{project.outcome}</p>}
       {details?.length > 0 && <div className="project-features">
         <h4 data-project-copy>{project.features ? 'Key features' : 'Planned scope'}</h4>
         <ul>{details.map(feature => <li key={feature} data-project-feature>{feature}</li>)}</ul>
       </div>}
-      {project.status && <p className="project-status eyebrow" data-project-copy>{project.status}</p>}
+      <ProjectStack stack={project.stack} />
       <div className="project-actions" data-project-copy>
-        <ProjectRepository project={project}>GitHub</ProjectRepository>
-        <External href={project.demo}>Live demo</External>
-        <button className="text-link" type="button" onClick={event => onSelect({ project, opener: event.currentTarget })}>Case study <ArrowUpRight size={15} aria-hidden="true" /></button>
+        <button className="button" type="button" onClick={event => onSelect({ project, opener: event.currentTarget })}>Case Study <ArrowUpRight size={15} aria-hidden="true" /></button>
+        <External href={project.demo}>Live Demo</External>
+        <ProjectRepository project={project} />
       </div>
     </div>
     {preview && <div className="project-media" data-project-media>

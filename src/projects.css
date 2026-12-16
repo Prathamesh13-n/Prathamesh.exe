@@ -95,6 +95,7 @@
 .project-panel.is-active { visibility:visible; pointer-events:auto; z-index:2 }
 .project-panel:focus-visible { outline-offset:-5px }
 .project-info,.project-media { min-width:0 }
+.project-meta { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px }
 .project-category {
   color:color-mix(in srgb,var(--accent) 74%,var(--ink));
   font-size:.75rem;
@@ -109,6 +110,14 @@
 }
 .project-title span { display:block }
 .project-description { color:var(--muted); font-size:.9375rem; line-height:1.55 }
+.project-outcome {
+  margin-top:11px;
+  padding-inline-start:12px;
+  border-inline-start:1px solid var(--accent);
+  color:var(--ink);
+  font-size:.9375rem;
+  line-height:1.45;
+}
 .project-stack {
   display:flex;
   flex-wrap:wrap;
@@ -144,9 +153,9 @@
   background:var(--accent);
   transform:rotate(45deg);
 }
-.project-status { margin-top:14px; font-size:.75rem }
-.project-actions { display:flex; flex-wrap:wrap; gap:0 15px; margin-top:11px }
-.project-actions .text-link { font-size:.875rem; min-height:44px }
+.project-status { font-size:.75rem }
+.project-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px 15px; margin-top:20px }
+.project-actions .button,.project-actions .text-link { font-size:.875rem; min-height:44px }
 .project-private-repo { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--muted); font-size:.875rem }
 .project-media { align-self:center; transform-origin:50% 55% }
 .project-preview { min-width:0 }

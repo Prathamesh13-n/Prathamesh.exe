@@ -1,16 +1,24 @@
 import { flushSync } from 'react-dom'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+
+let activeReveal
 
 export function useSiteTheme() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
+  const requestedTheme = useRef(theme)
   useEffect(() => {
     const query = matchMedia('(prefers-color-scheme: dark)')
-    const sync = () => { if (!document.documentElement.dataset.theme) setTheme(query.matches ? 'dark' : 'light') }
+    const sync = () => {
+      if (document.documentElement.dataset.theme) return
+      requestedTheme.current = query.matches ? 'dark' : 'light'
+      setTheme(requestedTheme.current)
+    }
     query.addEventListener('change', sync)
     return () => query.removeEventListener('change', sync)
   }, [])
   return [theme, event => {
-    const next = theme === 'dark' ? 'light' : 'dark'
+    const next = requestedTheme.current === 'dark' ? 'light' : 'dark'
+    requestedTheme.current = next
     revealTheme(event.currentTarget, () => {
       document.documentElement.dataset.theme = next
       setTheme(next)
@@ -20,6 +28,11 @@ export function useSiteTheme() {
 }
 
 export function revealTheme(origin, update) {
+  if (activeReveal) {
+    activeReveal.cancel()
+    update()
+    return
+  }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     update()
     return
@@ -35,14 +48,38 @@ export function revealTheme(origin, update) {
     node.style.setProperty('--theme-range', radius + 'px')
   }
   if (typeof document.startViewTransition === 'function') {
-    if (root.classList.contains('theme-revealing')) return
     setOrigin(root)
     root.classList.add('theme-revealing')
-    const transition = document.startViewTransition(() => flushSync(update))
-    transition.finished.finally(() => {
+    let transition
+    let applied = false
+    const apply = () => {
+      if (applied || activeReveal !== reveal) return
+      applied = true
+      update()
+    }
+    const clear = () => {
+      if (activeReveal !== reveal) return
+      activeReveal = undefined
       root.classList.remove('theme-revealing')
       for (const property of ['--theme-x', '--theme-y', '--theme-range']) root.style.removeProperty(property)
-    }).catch(() => {})
+    }
+    const reveal = {
+      cancel() {
+        clear()
+        transition?.skipTransition()
+      },
+    }
+    const finish = () => {
+      apply()
+      clear()
+    }
+    activeReveal = reveal
+    try {
+      transition = document.startViewTransition(() => flushSync(apply))
+      transition.finished.then(finish, finish)
+    } catch {
+      finish()
+    }
     return
   }
   update()

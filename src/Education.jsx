@@ -37,7 +37,6 @@ export default function Education() {
   const scrollTrigger = useRef(null)
   const motion = useRef(null)
   const leaf = useRef(null)
-  const destination = useRef(null)
   const requested = useRef(0)
   const announce = useRef(false)
   const finishTurn = useRef(null)
@@ -148,20 +147,19 @@ export default function Education() {
       return
     }
 
-    const mobile = window.matchMedia('(max-width: 650px)').matches
-    const angle = mobile ? 78 : 102
+    const angle = window.matchMedia('(max-width: 650px)').matches ? -90 : -180
     const duration = .65
     const ease = 'power2.inOut'
     finishTurn.current = complete
-    const animation = gsap.timeline({ onComplete: complete })
-      .fromTo(leaf.current, { rotationY: 0 }, { rotationY: backwards ? angle : -angle, duration, ease })
+    const animation = gsap.timeline({ paused: true })
+      .fromTo(leaf.current, { rotationY: 0 }, { rotationY: angle, duration, ease }, 0)
       .fromTo(leaf.current, { '--curl': 0 }, {
         '--curl': .55, duration: duration / 2, repeat: 1, yoyo: true, ease: 'sine.inOut',
       }, 0)
-    if (backwards && !mobile) {
-      animation.fromTo(destination.current, { clipPath: 'inset(0 100% 0 0)' }, {
-        clipPath: 'inset(0 0% 0 0)', duration, ease,
-      }, 0)
+    if (backwards) {
+      animation.progress(1).eventCallback('onReverseComplete', complete).reverse()
+    } else {
+      animation.eventCallback('onComplete', complete).play()
     }
     return () => {
       finishTurn.current = null
@@ -187,12 +185,12 @@ export default function Education() {
           <div className="journal-reflection" aria-hidden="true" />
           <div className="journal-book" id="education-book">
             <div className="journal-endpaper" aria-hidden="true">
-              <Endpaper index={page.index} />
+              <Endpaper index={backwards ? page.turningTo : page.index} />
             </div>
             <div className="journal-paper">
               <div className="journal-paper-measure" aria-hidden="true"><Chapter index={3} copy /></div>
               <div className="journal-paper-copy"><Chapter key={page.index} index={page.index} /></div>
-              {turning && <div className="journal-paper-copy journal-destination" ref={destination} aria-hidden="true">
+              {turning && <div className="journal-paper-copy journal-destination" data-measure-only={backwards || undefined} aria-hidden="true">
                 <Chapter index={page.turningTo} copy />
               </div>}
               <div className="journal-cover" aria-hidden="true">
@@ -201,14 +199,12 @@ export default function Education() {
                 <p>{person.displayName}</p>
               </div>
             </div>
-            {turning && <div className="journal-leaf" ref={leaf} data-backwards={backwards || undefined} aria-hidden="true">
+            {turning && <div className="journal-leaf" ref={leaf} aria-hidden="true">
               <div className="journal-leaf-face journal-leaf-front">
-                <div className="journal-leaf-chapter"><Chapter index={page.index} copy /></div>
-                {backwards && <div className="journal-endpaper"><Endpaper index={page.index} /></div>}
+                <div className="journal-leaf-chapter"><Chapter index={backwards ? page.turningTo : page.index} copy /></div>
               </div>
               <div className="journal-leaf-face journal-leaf-back">
-                {backwards ? <div className="journal-leaf-chapter"><Chapter index={page.turningTo} copy /></div>
-                  : <div className="journal-endpaper"><Endpaper index={page.turningTo} /></div>}
+                <div className="journal-endpaper"><Endpaper index={backwards ? page.index : page.turningTo} /></div>
               </div>
             </div>}
           </div>

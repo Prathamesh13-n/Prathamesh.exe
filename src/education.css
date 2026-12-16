@@ -83,6 +83,7 @@
 }
 .journal-paper-copy,.journal-leaf-chapter { box-shadow: inset 22px 0 23px -24px #52391e9c }
 .journal-paper-measure { visibility: hidden; pointer-events: none }
+.journal-destination[data-measure-only] { visibility: hidden }
 .journal-paper-copy { display: flex; align-items: center }
 .journal-chapter { width: 100% }
 .journal-label {
@@ -122,16 +123,15 @@
   transform-style: preserve-3d;
   pointer-events: none;
 }
-.journal-leaf[data-backwards] { grid-column: 1; transform-origin: right center }
 .journal-leaf-face {
   position: absolute;
   inset: 0;
   display: grid;
   backface-visibility: hidden;
 }
-.journal-leaf-back { transform: rotateY(180deg) }
+/* Match the narrower endpaper when the leaf reaches the left side. */
+.journal-leaf-back { inset-inline-end: 32%; transform: rotateY(180deg) }
 .journal-leaf-chapter { display: flex; align-items: center; border-radius: 0 4px 4px 0 }
-.journal-leaf[data-backwards] .journal-leaf-front .journal-leaf-chapter { display: none }
 .journal-leaf-face::after {
   content: "";
   position: absolute;
@@ -139,8 +139,7 @@
   background: linear-gradient(to right,transparent,#6d4a2c);
   opacity: var(--curl,0);
 }
-.journal-leaf[data-backwards] .journal-leaf-front::after,
-.journal-leaf:not([data-backwards]) .journal-leaf-back::after {
+.journal-leaf-back::after {
   background: linear-gradient(to left,transparent,#6d4a2c);
 }
 .journal-cover {
@@ -198,7 +197,6 @@
   .journal-description { font-size: .875rem }
   .journal-paper-copy,.journal-paper-measure,.journal-leaf-chapter,.journal-cover { padding: clamp(17px,5vw,28px) }
   .journal-leaf { inset: 4px 5px 8px }
-  .journal-leaf[data-backwards] .journal-leaf-front .journal-leaf-chapter { display: flex }
   .journal-controls { margin-top: 10px }
   .journal-index button { width: clamp(36px,12vw,44px) }
 }
