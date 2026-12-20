@@ -81,7 +81,7 @@ export default function Education() {
           .from(find('.journal-heading h2 > span'), { yPercent: 110, duration: .65 }, .1)
           .from(find('.journal-heading .intro'), { opacity: 0, y: 10, duration: .45 }, .34)
         gsap.timeline({ scrollTrigger: { trigger: find('.journal-book'), start: 'top 79%', once: true } })
-          .from(find('.journal-scene'), { opacity: 0, y: 16, scale: .975, duration: .5, ease: 'power2.out' })
+          .from(find('.journal-scene'), { y: 16, scale: .975, duration: .5, ease: 'power2.out', clearProps: 'transform' })
           .fromTo(find('.journal-cover'), { autoAlpha: 1, rotationY: 0 }, {
             rotationY: () => window.matchMedia('(max-width: 650px)').matches ? -85 : -108,
             autoAlpha: 0, duration: .8, ease: 'power2.inOut',
