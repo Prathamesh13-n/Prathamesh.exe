@@ -184,8 +184,8 @@ h1,h2,h3,.year { font-family:var(--heading); font-weight:700 }
 .text-link svg,.button svg { flex:none; transition:transform .2s }
 .text-link:hover svg,.button:hover svg { transform:translate(2px,-2px) }
 .section { padding-block:clamp(44px,5vw,92px) }
-#education { padding-block-end:clamp(32px,5vw,72px) }
-#education + #experience { padding-block-start:clamp(32px,5vw,72px) }
+#education { padding-block-end:0 }
+#education + #experience { padding-block-start:clamp(32px,3vw,56px) }
 #resume { padding-block-end:clamp(24px,3vw,52px) }
 #resume + #contact { padding-block-start:clamp(24px,3vw,52px) }
 .section-heading { margin-bottom:clamp(28px,5vw,60px) }

@@ -159,6 +159,8 @@ export default function Projects() {
             trigger.current = ScrollTrigger.create({
               trigger: showcase.current,
               pin: stage.current,
+              // Measure this pin before the journal and experience triggers below it.
+              refreshPriority: 1,
               start: 'top 88px',
               end: () => '+=' + Math.round(projects.length * Math.max(window.innerHeight * .48, 340)),
               onUpdate: sync,

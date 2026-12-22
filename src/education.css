@@ -19,7 +19,8 @@
 .journal-heading em { color: color-mix(in srgb,var(--editorial-gold) 78%,var(--ink)) }
 .journal-heading .intro { margin-top: 12px }
 
-.journal-scroll { padding-bottom: clamp(140px,20vh,260px) }
+/* Keep chapter scroll travel inside the sticky stage's containing block. */
+.journal-scroll::after { content: ""; display: block; height: clamp(140px,20vh,260px) }
 .journal-scroll .journal-stage { position: sticky; top: 88px }
 .journal-scene { position: relative; isolation: isolate; perspective: 1450px }
 .journal-reflection {
