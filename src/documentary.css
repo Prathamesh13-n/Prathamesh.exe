@@ -138,16 +138,34 @@
   box-shadow: 0 20px 38px -26px var(--documentary-shadow);
   max-width: 1060px;
 }
-.documentary-video-frame video,.documentary-video-frame .documentary-placeholder {
+.documentary-video-frame video {
   display: block;
   width: 100%;
-  aspect-ratio: 2.15;
+  aspect-ratio: auto 20 / 9;
   object-fit: contain;
   color: #e7dacc;
   background: transparent;
+  animation: documentary-clip-in .35s ease-out;
 }
-.documentary-video-frame video { animation: documentary-clip-in .35s ease-out }
-.documentary-video-frame .documentary-placeholder { display: grid }
+.documentary-game-pair {
+  display: grid;
+  grid-template-columns: minmax(0,3fr) minmax(0,1fr);
+  gap: clamp(16px,2vw,32px);
+  max-width: 1440px;
+}
+.documentary-game-pair .documentary-video-frame { max-width: none }
+.documentary-game-photo { display: flex; flex-direction: column }
+.documentary-game-photo button {
+  display: block;
+  width: 100%;
+  flex-grow: 1;
+  aspect-ratio: 3 / 4;
+  background: var(--panel);
+  cursor: zoom-in;
+}
+.documentary-game-photo img { width: 100%; height: 100%; object-fit: contain }
+.documentary-game-photo figcaption { text-transform: capitalize }
+.documentary-gaming .documentary-clip-caption { font: .75rem/1.5 var(--mono); color: var(--muted) }
 .documentary-clip-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; margin-top: 12px; max-width: 1060px }
 .documentary-clip-caption .documentary-arrows { gap: 16px }
 .documentary-clips { display: flex; overflow: auto; gap: 12px; list-style: none; padding: 8px; margin: 8px -8px 0; overscroll-behavior-inline: contain }
@@ -235,7 +253,8 @@ dialog.documentary-viewer { width: min(96vw,1360px); max-width: 96vw; max-height
   .documentary-camera { width: min(82%,440px); margin-inline: auto }
   .documentary-film-frame { flex-basis: 80% }
   .documentary-random-print { grid-row: 2 }
-  .documentary-video-frame video,.documentary-video-frame .documentary-placeholder { aspect-ratio: 1.55 }
+  .documentary-game-pair { grid-template-columns: minmax(0,1fr); gap: 24px }
+  .documentary-game-photo { width: min(70%,280px) }
   .documentary-memory { width: min(45%,240px) }
   .documentary-memory:nth-child(3n+2) { width: min(40%,180px) }
 }

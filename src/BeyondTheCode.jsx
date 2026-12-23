@@ -158,6 +158,13 @@ function VideoShelf({ clips, editing = false, photos = [], open }) {
   const [index, setIndex] = useState(0)
   const player = useRef(null)
   const clip = clips[index]
+  const companion = clip && photos.length === 1 ? photos[0] : null
+  if (!clip && !photos.length) return null
+  function pauseOtherVideos() {
+    for (const video of document.querySelectorAll('.documentary-video video')) {
+      if (video !== player.current && !video.paused) video.pause()
+    }
+  }
   function seek(delta) {
     const video = player.current
     if (Number.isFinite(video.duration)) video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + delta))
@@ -166,12 +173,29 @@ function VideoShelf({ clips, editing = false, photos = [], open }) {
     <DocumentaryHeading label={editing ? 'Video editing' : 'Gaming'} title={editing ? <>Moments in <em>motion.</em></> : <>Beyond <em>reality.</em></>} id={editing ? 'edits-title' : 'gaming-title'}>
       {editing ? 'A look at the moments that come together in an edit.' : 'Sometimes the best stories are the ones we experience through games.'}
     </DocumentaryHeading>
-    {(clip || editing) && <div className="documentary-video-frame" data-documentary-reveal>
-      {clip ? <video key={clip.src} ref={player} src={clip.src} poster={clip.poster} muted playsInline controls preload="none" aria-label={clip.title}>
-        {clip.captions && <track kind="captions" src={clip.captions} srcLang="en" label="English" />}
-      </video> : <Frame label={editing ? 'Editing preview placeholder' : 'Gameplay recording placeholder'} />}
+    {clip && <div className={companion ? 'documentary-game-pair' : undefined} data-documentary-reveal>
+      <figure>
+        <div className="documentary-video-frame">
+          <video key={clip.src} ref={player} src={clip.src} poster={clip.poster} onPlay={pauseOtherVideos} playsInline controls preload="none" aria-label={clip.title}>
+            {clip.captions && <track kind="captions" src={clip.captions} srcLang="en" label="English" />}
+          </video>
+        </div>
+        <figcaption className="documentary-clip-caption">
+          <span>{clip.description || clip.title}</span>
+          {editing && <div className="documentary-arrows">
+            <button className="text-link" type="button" onClick={() => seek(-5)}>Back 5 seconds</button>
+            <button className="text-link" type="button" onClick={() => seek(5)}>Forward 5 seconds</button>
+          </div>}
+        </figcaption>
+      </figure>
+      {companion && <figure className="documentary-game-photo">
+        <button type="button" aria-label={`Enlarge ${companion.title}`} onClick={event => open(photos, 0, event.currentTarget)}>
+          <Photo image={companion} />
+        </button>
+        <figcaption className="documentary-clip-caption">{companion.title}</figcaption>
+      </figure>}
     </div>}
-    {photos.length > 0 && <div className="documentary-film-viewport" data-documentary-reveal>
+    {!companion && photos.length > 0 && <div className="documentary-film-viewport" data-documentary-reveal>
       <div className="documentary-film-rail" tabIndex={0} aria-label="Gaming photographs">
         {photos.map((photo, index) => <figure className="documentary-film-frame" key={photo.src}>
           <button type="button" aria-label={`Enlarge ${photo.title}`} onClick={event => open(photos, index, event.currentTarget)}>
@@ -180,13 +204,6 @@ function VideoShelf({ clips, editing = false, photos = [], open }) {
           <figcaption>{photo.title}</figcaption>
         </figure>)}
       </div>
-    </div>}
-    {clip && <div className="documentary-clip-caption">
-      <p>{clip.description || clip.title}</p>
-      {editing && <div className="documentary-arrows">
-        <button className="text-link" type="button" onClick={() => seek(-5)}>Back 5 seconds</button>
-        <button className="text-link" type="button" onClick={() => seek(5)}>Forward 5 seconds</button>
-      </div>}
     </div>}
     {clips.length > 1 && <ol className="documentary-clips" aria-label={editing ? 'Editing timeline' : 'Gameplay recordings'}>
       {clips.map((item, clipIndex) => <li key={item.src}>

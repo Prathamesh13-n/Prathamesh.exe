@@ -138,10 +138,16 @@ export const achievements = []
 const beyondPhotos = photoManifest.map(photo => ({ ...photo, src: import.meta.env.BASE_URL + photo.src }))
 // Videos use { title, src, poster?, captions?, description? }; books use
 // { title, author, cover?: image, description? }.
+const nuketownMvp = {
+  title: 'Call of Duty: Mobile — Nuketown MVP',
+  src: '/videos/beyond/nuketown-mvp.mp4',
+  poster: '/videos/beyond/nuketown-mvp.webp',
+}
+
 export const beyondTheCode = {
   photography: beyondPhotos.filter(photo => photo.category === 'photography' || photo.category === 'gaming'),
-  gameplay: [],
-  edits: [],
+  gameplay: [nuketownMvp],
+  edits: [nuketownMvp],
   books: [],
   memories: beyondPhotos.filter(photo => photo.category === 'travel' || photo.category === 'memories'),
   collectionUrl: import.meta.env.VITE_RANDOM_FRAMES_URL || '',
